@@ -26,6 +26,21 @@ export default defineUserConfig({
       ssr: {
         noExternal: ['vue-select', 'vue-multiselect'],
       },
+      plugins: [
+        {
+          // Strip console.* / debugger from the Vite-bundled client code
+          // (incl. vendor chunks) in production builds (GSR-12877).
+          // Dev server, `build --debug` and the SSR build keep their logs.
+          // Check the merged `build.ssr`: VuePress sets it in its own plugin
+          // hook, so Vite's `ssrBuild` env flag is always false here.
+          name: 'strip-console-in-client-build',
+          apply: 'build',
+          config: (config, { mode }) =>
+            mode !== 'production' || config.build?.ssr
+              ? undefined
+              : { esbuild: { drop: ['console', 'debugger'] } },
+        },
+      ],
     },
     vuePluginOptions: {
       template: {
