@@ -1415,7 +1415,7 @@ Refer to [documentation on limits](/cloudlinuxos/limits/#understanding-limits) f
 Temporary LVE is destroyed after the process terminates unless the `--no-fork` option is passed. With `--no-fork`, no process remains to destroy the LVE, so it stays until it is reclaimed as described below.
 :::
 
-#### Reclaiming leftover temporary LVEs
+#### Cleanup of leftover temporary LVEs
 
 Starting from lve-wrappers 0.7.19-1, `cagefs_enter_user` records each temporary LVE it creates in the root-only directory `/run/lve-wrappers/temp-lve`. Records are lost on reboot, together with the LVEs. If the record cannot be written, the command still runs, but that LVE is not reclaimed automatically. If an LVE that `cagefs_enter_user` has not recorded already exists at the temporary LVE ID (process ID + 65536), it is not recorded, and the automatic cleanup never destroys it.
 
