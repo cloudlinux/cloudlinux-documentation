@@ -26,6 +26,17 @@ export default defineUserConfig({
       ssr: {
         noExternal: ['vue-select', 'vue-multiselect'],
       },
+      plugins: [
+        {
+          // Strip console.* / debugger from the client production bundle
+          // (incl. vendor chunks) so the public site emits no browser
+          // console output. Dev server and SSR build keep their logs.
+          name: 'strip-console-in-client-build',
+          apply: 'build',
+          config: (_config, { ssrBuild }) =>
+            ssrBuild ? undefined : { esbuild: { drop: ['console', 'debugger'] } },
+        },
+      ],
     },
     vuePluginOptions: {
       template: {
