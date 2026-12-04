@@ -2911,7 +2911,7 @@ These manage [CloudLinux Isolates](/cloudlinuxos/isolates/#lve-per-domain) — r
 | <span class="notranslate"> `list-domains <uid>` </span> |list the domain LVEs inside the user LVP of the account with the given numeric <span class="notranslate">UID</span>. Reports <span class="notranslate">`UID ... does not exist`</span> for an unknown account and <span class="notranslate">`No domain limits configured for UID ...`</span> for a known one that has none|
 | <span class="notranslate"> `allow-domain-limits <user>` </span> |create the user LVP and allow per-domain limits for the named user (idempotent)|
 | <span class="notranslate"> `deny-domain-limits <user>` </span> |remove the user LVP and disallow per-domain limits for the named user|
-| <span class="notranslate"> `enable-domain-limits <domain>` </span> |register a domain LVE under its owner's LVP. The owner and document root are resolved from the control panel, so only the domain name is given|
+| <span class="notranslate"> `enable-domain-limits <domain>[,<domain>...]` </span> |register a domain LVE under its owner's LVP. The owner and document root are resolved from the control panel, so only the domain name is given. Several domains can be given as a comma-separated list (empty entries are ignored); each owning account's limits are then applied once, after all of that account's domains are registered. A domain or account that fails does not stop the others from being processed; the command then exits with code `1` and prints every error, separated by <span class="notranslate">`; `</span>. With <span class="notranslate">`--json`</span>, the errors are returned in one JSON error object. Comma-separated lists are supported in <span class="notranslate">**lve-utils 6.6.61**</span> and later|
 | <span class="notranslate"> `disable-domain-limits <domain>` </span> |unregister the domain LVE and remove its registry entry|
 | <span class="notranslate"> `regenerate-domains --username <user> [--domain <name>] [--old-domain <name>] [--old-docroot <path>]` </span> |update the domain configuration and id mapping after a domain rename, a document root change, or a user rename. <span class="notranslate">`--username`</span> is required|
 
@@ -3218,14 +3218,18 @@ Fails if CageFS is not enabled for suphp binary.
 
 #### check-usepam
 
-Checks usepam setting in <span class="notranslate">`/usr/sbin/sshd -T`</span> output.
+Checks usepam setting in <span class="notranslate">`/usr/sbin/sshd -T -C user=root,host=localhost,addr=127.0.0.1,laddr=127.0.0.1,lport=22`</span> output.
 
-Checking if <span class="notranslate">`/usr/sbin/sshd -T`</span> output contains <span class="notranslate">`usepam yes`</span> line, which is required for pam_lve correct work with sshd.
+Checking if <span class="notranslate">`/usr/sbin/sshd -T -C user=root,host=localhost,addr=127.0.0.1,laddr=127.0.0.1,lport=22`</span> output contains <span class="notranslate">`usepam yes`</span> line, which is required for pam_lve correct work with sshd.
  
-Fails if <span class="notranslate">`/usr/sbin/sshd -T`</span> output contains <span class="notranslate">`usepam no`</span>. You could specify `UsePAM yes` in `/etc/ssh/sshd_config`.
+Fails if <span class="notranslate">`/usr/sbin/sshd -T -C user=root,host=localhost,addr=127.0.0.1,laddr=127.0.0.1,lport=22`</span> output contains <span class="notranslate">`usepam no`</span>. You could specify `UsePAM yes` in `/etc/ssh/sshd_config`. sshd does not allow `UsePAM` inside a `Match` block, so set it outside any `Match` block.
+
+The check is skipped if sshd cannot be run or its output contains no `usepam` value.
 
 ::: tip Note
 Cldiag checks `/usr/sbin/sshd -T` output in <span class="notranslate">**lve-utils >= 6.4.8**</span>. Lower versions check whether `/etc/ssh/sshd_config` file contains `UsePAM yes` line.
+
+Starting from <span class="notranslate">**lve-utils 6.6.61**</span>, cldiag passes connection details to sshd (the `-C` option). Because of this, the check also works when `/etc/ssh/sshd_config` has `Match` blocks on connection details, such as `Match LocalPort`. With such blocks, plain `sshd -T` (OpenSSH 8.0 and later) prints no configuration. sshd error messages no longer appear in cldiag output or cron mail.
 :::
 
 #### check-symlinkowngid
