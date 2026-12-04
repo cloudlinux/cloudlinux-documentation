@@ -1081,7 +1081,7 @@ The underlying <span class="notranslate">`lvectl`</span> commands are available 
 |-|-|
 |<span class="notranslate">`lvectl allow-domain-limits <user>`</span> | Create the account's LVP and allow per-domain limits for it. Idempotent.|
 |<span class="notranslate">`lvectl deny-domain-limits <user>`</span> | Remove the account's LVP and disallow per-domain limits.|
-|<span class="notranslate">`lvectl enable-domain-limits <domain>`</span> | Register a domain LVE. The owner and document root are resolved from the control panel.|
+|<span class="notranslate">`lvectl enable-domain-limits <domain>[,<domain>...]`</span> | Register a domain LVE for each domain. The owner and document root are resolved from the control panel. Starting with lve-utils 6.6.61-1, you can pass a comma-separated list of domains to register several in one call. Each account's limits are then applied once, after the last of its domains. Spaces around list entries are ignored. If a domain or account fails, the command still processes the others, then exits with status 1 and reports all errors together in one message.|
 |<span class="notranslate">`lvectl disable-domain-limits <domain>`</span> | Unregister the domain LVE and remove its registry entry.|
 |<span class="notranslate">`lvectl list-domains <uid>`</span> | List the members of the account's LVP. The output can also include the account's own LVE, whose id is the UID. A <span class="notranslate">`limit`</span> or <span class="notranslate">`default`</span> row is not a domain.|
 |<span class="notranslate">`lvectl regenerate-domains --username <user> ...`</span> | Refresh the domain configuration and id mapping after a rename or document root change.|
