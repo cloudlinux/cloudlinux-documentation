@@ -35,14 +35,16 @@
 |Slow Site analyzer|**Yes**|**Yes**|         **Yes**          |**Yes**|
 |PHP X-Ray|**Yes**|**Yes**|            No            |**Yes**|
 |Centralized Monitoring|No|No|            No            |**Yes**|
-|AccelerateWP|**Yes**|**Yes**|            No            |**Yes**|
+|AccelerateWP|**Yes******|**Yes******|            No            |**Yes******|
 |Support 24/7|**Yes**|**Yes**|         **Yes**          |**Yes**|
 
 \* Only inodes limits are available.
 
-\** LVE limits are disabled by default.
+\** LVE limits are set to unlimited by default. You can change them in CloudLinux Manager.
 
-\*** Python/Node.js/Ruby Selectors are available only for cPanel, DirectAdmin servers, and servers with custom panel with own integration.
+\*** Python and Node.js Selectors are available only for cPanel, DirectAdmin, and servers with a custom panel with own integration. Ruby Selector is available only for cPanel and servers with a custom panel with own integration.
+
+\**** AccelerateWP is available only for cPanel, Plesk, DirectAdmin servers, and servers with custom panel with own integration.
 
 ## CloudLinux OS components
 
@@ -67,11 +69,11 @@ without any need for them to change their scripts.
 **MySQL Governor**
 
 :::tip Note
-This component is not available in the CloudLinux OS Admin edition.
+This component is not available in the CloudLinux OS Solo and CloudLinux OS Admin editions.
 :::
 
 MySQL Governor tracks CPU and disk IO usage for every user in real time and throttles MySQL queries by using LVE limits.
-By using the [dbtop](/command-line_tools/#dbtop) utility, it is possible to see the database usage on a per-customer basis, ensuring that the system administrator always knows what is going on.
+By using the [dbtop](/cloudlinuxos/command-line_tools/#dbtop) utility, it is possible to see the database usage on a per-customer basis, ensuring that the system administrator always knows what is going on.
 
 [See more](/cloudlinuxos/cloudlinux_os_components/#mysql-governor).
 
@@ -119,12 +121,12 @@ limit the total amount of resources resellers’ end users can consume altogethe
 When a hoster has set reseller limits for the particular reseller he provides the reseller with an ability to
 set limits for his end users within the Reseller Interface.
 
-[See more](/cloudlinuxos/cloudlinux_os_components/#reseller-limits).
+[See more](/cloudlinuxos/limits/#reseller-limits).
 
 **LVE-stats 2**
 
-LVE-stats 2 collects LVE usage statistics (CPU, memory, disk space usage),
-and allows to collect the usage data.
+LVE-stats 2 collects LVE usage statistics (CPU, memory, IO, IOPS, entry processes and number of processes)
+and allows you to query the usage data.
 
 [See more](/cloudlinuxos/cloudlinux_os_components/#lve-stats-2).
 
@@ -137,12 +139,16 @@ Currently, the following versions are available and supported:
 
 | |  | |
 |-|--|-|
-|Operating System (all editions) | Release Date| End of Life and Support|
+|Operating System | Release Date| End of Life and Support|
 |CloudLinux OS 6 | Feb 1, 2011 | Nov 30, 2020 ([ELS until June 30, 2024](/cln/billing/#cloudlinux-os-6-extended-lifecycle-support)) |
 |CloudLinux OS 7 | Apr 1, 2015 | Jun 30, 2024 (ELS until June 30, 2027) |
 |CloudLinux OS 8 | Mar 17, 2020 | May 31, 2029 |
 |CloudLinux OS 9 | Jan 17, 2023 | May 31, 2032 |
 |CloudLinux OS 10 | Oct 17, 2025 | May 31, 2035 |
+
+:::tip Note
+CloudLinux OS Solo and CloudLinux OS Admin are available on CloudLinux OS 8 and later only.
+:::
 
 :::tip
 We retain the ability to produce critical updates for CL6 for at least the next 3 months. This period may extend to 6 or 12 months, depending on emerging necessities. More [here](https://blog.cloudlinux.com/end-of-life-announcement-for-cloudlinux-os-6).
@@ -158,11 +164,11 @@ CloudLinux OS Solo is designed for installation on VPS or dedicated servers with
 
 Unlike [CloudLinux OS Legacy (Shared)](/introduction/), this edition is not designed for Shared Hosting usage and it does not include any [LVE-related](/cloudlinuxos/lve_manager/) features.
 
-We provide the CloudLinux OS Solo with pre-installed features, but for grafical interface, please install a control panel on your server.
+We provide the CloudLinux OS Solo with pre-installed features, but for graphical interface, please install a control panel on your server.
 
 :::warning
 Currently supported OS version is CloudLinux OS Solo 8+ only. Therefore, for now, there is no possibility to use CloudLinux OS Solo on servers with OS version 6 and 7.
-Please refer to the [currently supported OS versions](/introduction/#cloudlinux-os-solo-lifecycle).
+Please refer to the [currently supported OS versions](./#cloudlinux-os-solo-lifecycle).
 :::
 
 ### Benefits
@@ -178,7 +184,7 @@ to resolve any issues related to CloudLinux OS, its unique components and kernel
 
 ### CloudLinux OS Solo Features
  
-We've pre-installed a couple of useful features in our distribution. The complete list of supported features is available in the [table above](/solo/introduction/#cloudlinux-os-editions-comparison).
+We've pre-installed a couple of useful features in our distribution. The complete list of supported features is available in the [editions comparison table](/introduction/cloudlinux-os-editions/#cloudlinux-os-editions).
 
 * **CloudLinux Manager**
 
@@ -187,7 +193,7 @@ We've pre-installed a couple of useful features in our distribution. The complet
   
   The sub-modules you can find in CloudLinux Manager are Website Monitoring tool, PHP Slow Site analyzer, and X-Ray.
 
-  [See more](/solo/manager/).
+  [See more](/cloudlinuxos/lve_manager/#cloudlinux-manager).
 
 * **Website Monitoring tool**
 
@@ -215,6 +221,8 @@ We've pre-installed a couple of useful features in our distribution. The complet
   X-Ray can gather and visualize information about top slowest system functions, external requests, 
   software modules and database queries of the client’s PHP website.
 
+  If the X-Ray tab in CloudLinux Manager shows that X-Ray is not installed, click _Install_.
+
   [See more](/cloudlinuxos/shared-pro/#x-ray).
 
 ### How can I try your distribution before paying for it?
@@ -222,21 +230,22 @@ We've pre-installed a couple of useful features in our distribution. The complet
 We provide trial licenses for 30 days. You can get your trial key in two ways:
 
 1. On the CloudLinux OS Solo main page, see [CloudLinux OS Solo](https://lp.cloudlinux.com/cloudlinux-os-solo).
-2. In the CloudLinux Manager plugin, see the [Getting trial key](/solo/manager/#activation) section.
+2. In the CloudLinux Manager plugin: on a server that is not registered yet, follow the link to CLN, get a trial license for your account, then return and enter the activation key. See also [Getting a trial license](/cloudlinuxos/cloudlinux_installation/#getting-a-trial-license).
 
-
-The trial key must be entered during installation.
+Enter the key when you convert a server, or activate a newly installed server as described in [License activation](./#license-activation).
 
 ### CloudLinux OS Solo Lifecycle
 
 CloudLinux OS Solo has the same life cycle policy as RHEL. 
 Using a supported operating system is critical to maintaining a stable server environment.
 
-Currently, the following version are supported:
+Currently, the following versions are supported:
 
 |Operating System | Release Date| End of Life and Support|
 |-|--|-|
 |CloudLinux OS Solo 8 | Jun 1, 2021 | May 31, 2029 |
+|CloudLinux OS Solo 9 | - | May 31, 2032 |
+|CloudLinux OS Solo 10 | - | May 31, 2035 |
 
 ### What's next
 
@@ -247,13 +256,13 @@ Currently, the following version are supported:
 
 ### Getting license
 
-You will need a trial or payed activation key to be able to use your CloudLinux OS Solo server. 
+You will need a trial or paid activation key to be able to use your CloudLinux OS Solo server.
 Please [refer to this page](https://lp.cloudlinux.com/cloudlinux-os-solo) to find information on how to get activation key.
 
 The activation key looks like: `CLSOLO-d34463a182fede4f4d7e140f1841bcf2`
 
-Use it to [activate your system](/solo/activation/#license-activation) 
-or to [convert server to CloudLinux](/solo/installation/#converting-existing-servers) server.
+Use it to [activate your system](./#license-activation)
+or to [convert server to CloudLinux](/cloudlinuxos/cloudlinux_installation/#converting-existing-servers) server.
 
 :::warning
 The CloudLinux OS Solo activation key is used ONLY for registration CloudLinux OS Solo 8.
@@ -261,7 +270,7 @@ Trying use it for registration CloudLinux OS Legacy (Shared) 6/7/8 or converting
 :::
 
 :::tip Note
-Activation gives you access to the [CloudLinux Manager](/solo/manager/#cloudLinux_manager) features and system updates. 
+Activation gives you access to the [CloudLinux Manager](/cloudlinuxos/lve_manager/#cloudlinux-manager) features and system updates.
 :::
 
 ### License activation
@@ -271,14 +280,14 @@ There are several ways to register your server with CloudLinux Network:
 using the activation key by following commands:
 
 ```
-yum install rhn-setup --enablerepo=cloudlinux-base
+yum install rhn-setup
 /usr/sbin/rhnreg_ks --activationkey=<activation key>
 ```
 
 using IP-based licensing:
 
 ```
-yum install rhn-setup --enablerepo=cloudlinux-base
+yum install rhn-setup
 /usr/sbin/clnreg_ks
 ``` 
 
@@ -290,11 +299,11 @@ yum install rhn-setup --enablerepo=cloudlinux-base
 
 CloudLinux OS Solo is not designed for shared hosting usage and it does not include any [LVE-related](/cloudlinuxos/lve_manager/) features. 
 
-CloudLinux OS Solo provides a set of tools for website monitoring and performance tracking out-of-box. [Read more](/solo/manager/).
+CloudLinux OS Solo provides a set of tools for website monitoring and performance tracking out-of-box. [Read more](/cloudlinuxos/lve_manager/#cloudlinux-manager).
 
 ### Can I convert CloudLinux Solo to CloudLinux Legacy?
 
-Yes, you can follow the [instruction](/cloudlinuxos/cloudlinux_installation/#switch-license).
+Yes, you can follow the [instruction](/cloudlinuxos/cloudlinux_installation/#switching-to-a-different-license-type).
 
 ### Is the CloudLinux OS Solo paid/unpaid?
 
@@ -302,7 +311,7 @@ You should purchase a license to use CloudLinux OS Solo.
 
 ### Where can I get the latest ISO of CloudLinux OS Solo?
 
-You can download the latest ISO and use it to install CloudLinux OS Solo on your server using [this link](https://repo.cloudlinux.com/cloudlinux/8/iso/x86_64/).
+Download the CloudLinux OS 8 or 9 ISO and use it to install CloudLinux OS Solo, see [Downloading ISO](/cloudlinuxos/cloudlinux_installation/#downloading-iso). CloudLinux OS 10 ISOs are not available, use conversion instead.
 
 ### How can I get the CloudLinux OS Solo trial license?
 
@@ -330,7 +339,7 @@ The Website Monitoring tool is intended for monitoring the domain main page gene
 
 * The administrator can get the list of the slowest requests during 24 hours (the PHP Slow Site analyzer tab).
 * The administrator can receive the daily reports with the list of the slow requests.
-* The administrator receives instant emails if the domain main page is unavailable.
+* The administrator can receive instant emails if the domain main page is unavailable. To turn this on, select _Enable alert notifications_ in the [Settings](/cloudlinuxos/lve_manager/#website-monitoring-tab) subtab; it is off by default.
 
 You can read more about the Website Monitoring tool [here](/cloudlinuxos/lve_manager/#website-monitoring-tab).
 
@@ -340,7 +349,7 @@ The X-ray tool is intended for deep analysis of slow request cause. The X-ray to
 
 It can be used by the administrator and by the user.
 
-You can read more about the X-Ray tool [here](/solo/manager/#x-ray).
+You can read more about the X-Ray tool [here](/cloudlinuxos/shared-pro/#x-ray).
 
 ### Will the Website Monitoring Tool (WMT) work with the LiteSpeed and Nginx web servers?
 
@@ -348,7 +357,7 @@ Yes, they will.
 
 ### Why I don't receive emails from the Website Monitoring tool?
 
-Please verify your cPanel firewall settings.
+Check the [Website Monitoring settings](/cloudlinuxos/lve_manager/#website-monitoring-tab) in CloudLinux Manager. _Website monitoring_ must be turned on for any email to be sent. Immediate alerts are sent only if _Enable alert notifications_ is turned on, and it is off by default. Daily reports require _Enable summary notifications_. Both go to the address in _Email to send daily report_ or, if it is empty, to the server administrator's address. If the settings are correct, check that your firewall and mail configuration allow the server to send outgoing mail.
 
 ### Can I use other CloudLinux products (Imunify360, KernelCare) with CloudLinux OS Solo?
 
@@ -368,11 +377,11 @@ No. `cldeploy` keeps the same major OS version; it does not upgrade CentOS 6 or 
 
 ### What is the process of upgrading if the customer adds more users to the server and will have to upgrade? (i.e., upgrading from CloudLinux OS Solo to CloudLinux OS Legacy (Shared))
 
-Follow the edition switching [procedure](/cloudlinuxos/cloudlinux_installation/#switch-license).
+Follow the edition switching [procedure](/cloudlinuxos/cloudlinux_installation/#switching-to-a-different-license-type).
 
 ### How to set up PHP-fpm handler for the domain?
 
-Since the PHP-fpm handler is required to use AccelerateWP, you may need to configure it manually.
+Since the AccelerateWP Object Caching feature requires the PHP-fpm or LSAPI handler, you may need to configure it manually.
 
 These are configuration steps:
 
@@ -405,7 +414,7 @@ CloudLinux OS Admin is designed for shared hosting providers who want to flawles
 big shared hosting customer to individual VPS with same CloudLinux features as on Shared hosting. 
 At the same time you will be able to separate such a user's websites if necessary and isolate them 
 with CageFS for efficient and extra security.
-Also it may be suitable for a little server with less than 5 customers on it.
+Also it may be suitable for a little server with up to 5 customers on it.
 
 Most of the features of CloudLinux OS Legacy (Shared) are available in this edition, with a small differences:
 
@@ -424,7 +433,8 @@ CloudLinux OS Admin is very close to the regular CloudLinux Legacy (Shared) edit
 
 The exclusions are:
 
- - [MySQL Governor](/cloudlinuxos/control_panel_integration/#mysql-governor) is not available
+ - [MySQL Governor](/cloudlinuxos/cloudlinux_os_components/#mysql-governor) is not available
+ - [Reseller limits](/cloudlinuxos/limits/#reseller-limits) are not available
  - [X-Ray](/cloudlinuxos/shared-pro/#x-ray) is available like with CloudLinux Shared Pro
  - [Accelerate WP](/cloudlinuxos/shared-pro/#acceleratewp) is available like with CloudLinux Shared Pro
 
@@ -446,6 +456,12 @@ You can convert your existing CloudLinux OS Solo installation to CloudLinux OS A
 
 1. Obtain new key from [CLN](https://cln.cloudlinux.com)
 2. Run `rhnreg_ks --force --activationkey=<new_key>`
+
+:::warning
+When you switch from another edition, the switch removes the `governor-mysql` package if it is installed; the database server packages stay installed. Default LVE limits are set to unlimited; in containers, LVE services are disabled instead.
+
+When you switch to CloudLinux OS Solo instead, the `mod_hostinglimits` and `governor-mysql` packages are removed, and LVE services are disabled.
+:::
 
 You can pass `--migrate-silently` argument to skip confirmation.
 
@@ -17290,7 +17306,7 @@ CloudLinux OS Shared Hosting Pro was developed with shared hosting in mind. It�
 
 It includes additional tools to expand the functionality.
 
-To activate the CloudLinux OS Shared Pro you have to purchase a Shared Pro license first, or upgrade the existing one from the [cln.cloudlinux.com](https://cln.cloudlinux.com) then activate a license on a server using the [same instructions](https://docs.cloudlinux.com/cloudlinuxos/cloudlinux_installation/#license-activation) just with a new key.
+To activate CloudLinux OS Shared Pro, purchase a Shared Pro license or upgrade your existing one in [cln.cloudlinux.com](https://cln.cloudlinux.com). On a server that is not registered yet, follow [License Activation](/cloudlinuxos/cloudlinux_installation/#license-activation). On a server that is already registered, follow [Switching to a different license type](/cloudlinuxos/cloudlinux_installation/#switching-to-a-different-license-type). If you have an IP-based license, run `clnreg_ks --force` instead.
 
 :::tip Info
 Apart from the functionality described in this documentation section, the Shared Pro edition includes all the [CloudLinux Shared OS features](/cloudlinuxos/cloudlinux_os_components/#cloudlinux-os-components).
@@ -27479,7 +27495,7 @@ ea-php: no
 * [CloudLinux OS LVE and CageFS patches](./#cloudlinux-os-lve-and-cagefs-patches)
 * [Hardened PHP](./#hardened-php)
 * [CloudLinux OS kernel set-up](./#cloudlinux-os-kernel-set-up)
-* [How to integrate X-Ray and AccelerateWP with a conrol panel](./#how-to-integrate-x-ray-and-acceleratewp-with-a-control-panel)
+* [How to integrate X-Ray and AccelerateWP with a control panel](./#how-to-integrate-x-ray-and-acceleratewp-with-a-control-panel)
 
 :::tip Note
 We encourage you to create a pull request with your feedback at the bottom of the page.
@@ -37298,12 +37314,12 @@ For backing up the settings, there is a function for exporting settings. To use 
 CloudLinux OS Solo is designed for installation on VPS or dedicated servers with a single hosting account for any number
 of websites.
 
-We provide the CloudLinux OS Solo with pre-installed features, but for grafical interface, please install a control
+We provide the CloudLinux OS Solo with pre-installed features, but for graphical interface, please install a control
 panel on your server.
 
 :::warning WARNING!
 Currently supported OS version is CloudLinux OS Solo 8+ only. Therefore, for now, there is no possibility to use
-CloudLinux OS Solo on servers with OS version 6 and 7. Please refer to the currently supported OS versions.
+CloudLinux OS Solo on servers with OS version 6 and 7. Please refer to the [currently supported OS versions](/introduction/solo/#cloudlinux-os-solo-lifecycle).
 :::
 
 ## AccelerateWP
