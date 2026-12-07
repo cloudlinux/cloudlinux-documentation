@@ -27112,6 +27112,66 @@ $ cagefsctl-user isolates-paths-remove --domain example.com --path example.com/v
 
 ***
 
+### Node.js Applications in Isolated Websites
+
+A Node.js Selector application of an isolated website can run inside that website's isolation, the same way its PHP does. It then sees only the website's own files and is limited by the website's LVE when [per-domain limits](#lve-per-domain) are enabled. The application's directory and its virtual environment (<span class="notranslate">`~/nodevenv/<app root>`</span>) are added to the website's view automatically, so they do not have to be added as [extra paths](#extra-home-paths-for-isolated-websites).
+
+Python and Ruby Selector applications are not affected. They keep running in the account's view.
+
+:::warning Important
+For now this works with **Apache** only. Under [standalone LiteSpeed](#litespeed-requirements), Node.js applications of isolated websites keep running in the account's view.
+:::
+
+#### Minimum Package Versions
+
+| Package | Minimum Version |
+| --- | --- |
+| <span class="notranslate">cagefs</span> | 7.6.58-1 |
+| <span class="notranslate">lvemanager</span> | 7.11.60-1 |
+| <span class="notranslate">ea-apache24-mod-passenger</span> (cPanel) | 6.2.2-2.cloudlinux.2 |
+| <span class="notranslate">ea-ruby27-rubygem-passenger</span> (cPanel) | 6.2.2-2.cloudlinux.2 |
+| <span class="notranslate">alt-mod-passenger</span> (other control panels) | 6.2.2-2 |
+
+#### Default Behavior
+
+* **No isolated websites on the server yet.** The feature turns on by itself when the first website is isolated. From then on, the Node.js applications of every isolated website run inside their website's isolation.
+* **Websites already isolated before the update.** The feature stays off, so the applications that already run keep running in the account's view. Turn it on with <span class="notranslate">`cagefsctl --enable-isolates-nodejs-apps`</span>.
+
+In both cases the administrator can turn it off at any time with <span class="notranslate">`cagefsctl --disable-isolates-nodejs-apps`</span>.
+
+#### Enable or Disable (Administrator)
+
+<div class="notranslate">
+
+```
+cagefsctl --enable-isolates-nodejs-apps
+cagefsctl --disable-isolates-nodejs-apps
+```
+
+</div>
+
+**Example:**
+
+<div class="notranslate">
+
+```
+# cagefsctl --enable-isolates-nodejs-apps
+Node.js applications now run inside their website's isolation.
+
+# cagefsctl --disable-isolates-nodejs-apps
+Node.js applications now run in the account's view.
+```
+
+</div>
+
+**Notes:**
+
+* Both commands restart the Node.js applications of every isolated website, so they move into their website's isolation or back to the account's view.
+* Enabling is refused while CloudLinux Isolates is not allowed on the server (see [Server-Wide Management](#server-wide-management)).
+* CRIU (fast application restart) is not supported for applications that run inside a website's isolation.
+
+***
+
 ### Executing Commands in an Isolated Site Context
 
 The `cagefs_enter_site` utility allows executing a command inside CageFS in the context of a specific isolated website. This can be useful for debugging or running site-specific operations.
