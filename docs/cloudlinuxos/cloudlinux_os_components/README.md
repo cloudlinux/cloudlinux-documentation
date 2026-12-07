@@ -3548,6 +3548,28 @@ Please note that restore of previous packages in case of failed installation wou
 Use <span class="notranslate"> --yes </span> flag on your own risk, because it confirms installation in any case - even in case if there are troubles during installation (for example, network problems causing incomplete download of packages), everything would be confirmed.
 :::
 
+To skip installing the mysqlclient compatibility packages, use the <span class="notranslate">`--no-mysqlclient1x2x`</span> flag with <span class="notranslate">`--install`</span> or <span class="notranslate">`--install-beta`</span>. Without a value (or with <span class="notranslate">`all`</span>), it skips all of them: <span class="notranslate">mysqlclient15, mysqlclient16, mysqlclient18, mysqlclient18-compat</span> and <span class="notranslate">mysqlclient21</span>.
+
+For example:
+
+<div class="notranslate">
+
+```
+/usr/share/lve/dbgovernor/mysqlgovernor.py --install --no-mysqlclient1x2x
+```
+</div>
+
+Starting with <span class="notranslate">MySQL Governor</span> 1.2-159, you can also give a comma-separated list of versions to skip. The allowed values are <span class="notranslate">`15`, `16`, `18`, `18-compat`</span> and <span class="notranslate">`21`</span>. Only the listed packages are skipped, and the other compatibility packages are installed as usual:
+
+<div class="notranslate">
+
+```
+/usr/share/lve/dbgovernor/mysqlgovernor.py --install --no-mysqlclient1x2x 15,16,21
+```
+</div>
+
+If the value is empty or includes an unknown version, the script shows an error that lists the known versions and exits without installing anything. The flag only affects package selection on CloudLinux OS. On Ubuntu no packages are skipped, but an empty or unknown value is still rejected.
+
 :::tip Note
 See also [MySQL Governor CLI](/cloudlinuxos/command-line_tools/#mysql-governor)
 :::
