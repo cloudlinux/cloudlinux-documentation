@@ -2420,6 +2420,7 @@ CageFS depends on <span class="notranslate"> **pam_lve** </span> module for PAM 
 
 The following line is added to corresponding file in `/etc/pam.d/`:
 <div class="notranslate">
+
 ```
 session    required     pam_lve.so      100     1
 ```
@@ -6003,7 +6004,7 @@ The mark `x` stands for an available package.
 \* alt-ruby35 is a Ruby 3.5.0 preview build.
 
 ::: warning
-CloudLinux provides security updates for alt-ruby26 and later. The alt-ruby18 to alt-ruby25 packages (alt-ruby18–25 on CloudLinux OS 6, 7, and 8; alt-ruby22–25 on CloudLinux OS 9) can still be installed, but they are not maintained and do not receive security fixes. We recommend moving applications to alt-ruby26 or later.
+CloudLinux provides security updates for `alt-ruby26` and later. The `alt-ruby18` to `alt-ruby25` packages (`alt-ruby18`–`alt-ruby25` on CloudLinux OS 6, 7, and 8; `alt-ruby22`–`alt-ruby25` on CloudLinux OS 9) can still be installed, but they are not maintained and do not receive security fixes. We recommend moving applications to `alt-ruby26` or later.
 
 For the current list of maintained Ruby versions, see [TuxCare ELS for Runtimes: Ruby](https://docs.tuxcare.com/els-for-runtimes/ruby/).
 :::
@@ -6141,7 +6142,7 @@ The mark `x` stands for an available package.
 | alt-nodejs26   |      –       |      –       |      x       |      x       |       –       |
 
 ::: warning
-The alt-nodejs6, alt-nodejs8, alt-nodejs9, and alt-nodejs11 packages (CloudLinux OS 6, 7, 8, and 9) can still be installed, but they are end of life: they are not maintained and do not receive security fixes. We recommend moving applications to a version listed in the table above.
+The `alt-nodejs6`, `alt-nodejs8`, `alt-nodejs9`, and `alt-nodejs11` packages (CloudLinux OS 6, 7, 8, and 9) can still be installed, but they are end of life: they are not maintained and do not receive security fixes. We recommend moving applications to a version listed in the table above.
 
 For the current list of maintained Node.js versions, see [TuxCare ELS for Runtimes: Node.js](https://docs.tuxcare.com/els-for-runtimes/nodejs/).
 :::
@@ -6232,6 +6233,7 @@ systemctl restart cpanel.service
 
 CloudLinux OS 6:
 <div class="notranslate">
+
 ```
 service cpanel restart
 ```
