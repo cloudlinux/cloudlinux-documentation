@@ -215,6 +215,15 @@ available [here](/cloudlinuxos/control_panel_integration/#running-commands-insid
 * cagefs_enter
 * cagefs_enter_user
 
+## CloudLinux Isolates
+
+The documentation is available [here](/cloudlinuxos/isolates/).
+
+* [CageFS Per Domain](/cloudlinuxos/isolates/#cagefs-per-domain)
+* [Extra Home Paths for Isolated Websites](/cloudlinuxos/isolates/#extra-home-paths-for-isolated-websites)
+
+On Ubuntu, check the installed package versions with <span class="notranslate">`dpkg -l <package>`</span> instead of <span class="notranslate">`rpm -q`</span>, and update packages with <span class="notranslate">`apt update && apt install --only-upgrade <package>`</span>.
+
 ## Hardened PHP
 
 * alt-php versions 5.5 - 8.2

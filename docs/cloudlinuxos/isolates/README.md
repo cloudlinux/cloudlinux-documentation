@@ -23,7 +23,7 @@ When CloudLinux Isolates is enabled for a domain:
 
 #### Minimum Package Versions
 
-CloudLinux Isolates requires CloudLinux OS 8 or later and the following minimum package versions:
+CloudLinux Isolates requires CloudLinux OS 8 or later, or [CloudLinux Subsystem for Ubuntu](/ubuntu/features/#cloudlinux-isolates) 22.04 with cPanel, and the following minimum package versions:
 
 | Package            | Minimum Version |
 | ------------------ | --------------- |
