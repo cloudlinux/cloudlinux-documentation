@@ -52,7 +52,7 @@ You can convert your existing CloudLinux OS Solo installation to CloudLinux OS A
 :::warning
 When you switch from another edition, the switch removes the `governor-mysql` package if it is installed; the database server packages stay installed. Default LVE limits are set to unlimited; in containers, LVE services are disabled instead.
 
-When you switch to CloudLinux OS Solo instead, the `mod_hostinglimits` and `governor-mysql` packages are removed, and LVE services are disabled.
+When you switch to CloudLinux OS Solo instead, the `governor-mysql` package is removed if it is installed. The `mod_hostinglimits` package is no longer removed. LVE stays on for per-domain limits ([CloudLinux Isolates](/cloudlinuxos/isolates/)): the `lve`, `lvestats` and `lvectl` services stay enabled and running, so no reboot is needed. Only the `lve_namespaces` service is stopped, disabled and masked. Default LVE limits are not changed. LinkSafe symlink and hardlink protections are turned off. In containers, LVE services are disabled instead.
 :::
 
 You can pass `--migrate-silently` argument to skip confirmation.
