@@ -10389,9 +10389,9 @@ Specifies virtual hosts to provide extra debugging information.
 | | |
 |-|-|
 |**Description**| Determines the way LVE ID will be extraced. In Conf|
-|**Syntax**|`LVEParseMode CONF` `PATH` `OWNER` [`REDIS`](/cloudlinuxos/limits/#redis-support-for-hostinglimits)|
+|**Syntax**|`LVEParseMode CONF` `PATH` `OWNER`|
 |Default: | <span class="notranslate">`CONF`</span>|
-|Context: | directory config|
+|Context: | server config, virtual host|
 
 * In `CONF` mode, standard way to extract LVE ID is used (SuexecUserGroup, LVEId, or similar directives).
 
@@ -10399,7 +10399,7 @@ Specifies virtual hosts to provide extra debugging information.
 
 * In <span class="notranslate">`OWNER`</span> mode, the owner of the file is used as an LVE ID.
 
-* In <span class="notranslate">[`REDIS`](/cloudlinuxos/limits/#redis-support-for-hostinglimits)</span> mode, LVE ID is retrieved from Redis database.
+* No other modes are supported. The <span class="notranslate">`HEADER`</span> mode is deprecated: it has no effect, Apache logs a warning, and <span class="notranslate">`CONF`</span> is used instead. Any other value, such as <span class="notranslate">`REDIS`</span>, is ignored without a warning, so the mode stays as it was. Redis has not been supported since mod_hostinglimits 1.0-30 (see [Redis support for HostingLimits](/cloudlinuxos/deprecated/#redis-support-for-hostinglimits)).
 
 **Example**:
 
