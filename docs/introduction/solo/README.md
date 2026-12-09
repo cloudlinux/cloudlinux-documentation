@@ -4,7 +4,7 @@
 
 CloudLinux OS Solo is designed for installation on VPS or dedicated servers with a single hosting account for any number of websites.
 
-Unlike [CloudLinux OS Legacy (Shared)](/introduction/), this edition is not designed for Shared Hosting usage and it does not include any [LVE-related](/cloudlinuxos/lve_manager/) features.
+Unlike [CloudLinux OS Legacy (Shared)](/introduction/), this edition is not designed for Shared Hosting usage. It does not include per-user, reseller or package [LVE limits](/cloudlinuxos/lve_manager/). LVE is used only for per-website resource limits with [CloudLinux Isolates](/cloudlinuxos/isolates/#lve-per-domain).
 
 We provide the CloudLinux OS Solo with pre-installed features, but for graphical interface, please install a control panel on your server.
 
@@ -139,7 +139,13 @@ yum install rhn-setup
 
 ### What is the difference between CloudLinux Solo and CloudLinux OS Legacy (Shared)?
 
-CloudLinux OS Solo is not designed for shared hosting usage and it does not include any [LVE-related](/cloudlinuxos/lve_manager/) features. 
+CloudLinux OS Solo is not designed for shared hosting usage and it does not include per-user, reseller or package [LVE limits](/cloudlinuxos/lve_manager/). On Solo, LVE is used only for [LVE per domain](/cloudlinuxos/isolates/#lve-per-domain). The hosting account's LVE and the default limits are always applied unlimited, even if limits are stored in the configuration. The account user sets each website's limits with `isolatectl`.
+
+On Solo, `lvectl` commands for per-user, reseller and package limits (for example, `list`, `list-reseller`, `set-reseller`, `sync-map` and `package-list`) are skipped. `lvectl set <uid>` and `lvectl set-user` fail with the message <span class="notranslate">`per-user LVE limits are not supported on this edition`</span>. `lvectl set default` still saves the default limits, but they have no effect on Solo.
+
+:::tip Note
+On Solo servers set up before per-domain limits were available, LVE is turned off. Updating lve-utils to 6.6.63-1 or later turns LVE on without a reboot. The LVE kernel module loads only after the `cloudlinux-solo-meta` package is updated to 1.3.0 or later, so update it as well. On CloudLinux OS 10 with Intel IBT active, the update prints a warning and LVE turns on at the next boot with `ibt=off`, which the CloudLinux tuned profile sets.
+:::
 
 CloudLinux OS Solo provides a set of tools for website monitoring and performance tracking out-of-box. [Read more](/cloudlinuxos/lve_manager/#cloudlinux-manager).
 

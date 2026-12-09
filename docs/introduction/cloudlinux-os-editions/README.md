@@ -12,7 +12,7 @@
 |**Features**|**CloudLinux OS Solo**|**CloudLinux OS Admin**| **CloudLinux OS Legacy (Shared)** |**CloudLinux OS Shared Pro**|
 |:-:|:-:|:-:|:------------------------:|:-:|
 |Maximum amount of hosting accounts|1|5|        unlimited         |unlimited|
-|Resource Limits (LVE)|No*|**Yes****|         **Yes**          |**Yes**|
+|Resource Limits (LVE)|Per domain only*|**Yes****|         **Yes**          |**Yes**|
 |Reseller Limits|No limits at all|No|         **Yes**          |**Yes**|
 |Cage FS|**Yes**|**Yes**|         **Yes**          |**Yes**|
 |MySQL Governor|No|No|         **Yes**          |**Yes**|
@@ -30,7 +30,7 @@
 |AccelerateWP|**Yes******|**Yes******|            No            |**Yes******|
 |Support 24/7|**Yes**|**Yes**|         **Yes**          |**Yes**|
 
-\* Only inodes limits are available.
+\* Account-level LVE limits are not available. Only inodes limits and per-domain LVE limits are available. Per-domain limits are set for each website with [CloudLinux Isolates (LVE per domain)](/cloudlinuxos/isolates/#lve-per-domain).
 
 \** LVE limits are set to unlimited by default. You can change them in CloudLinux Manager.
 
