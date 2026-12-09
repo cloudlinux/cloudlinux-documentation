@@ -2919,6 +2919,18 @@ These manage [CloudLinux Isolates](/cloudlinuxos/isolates/#lve-per-domain) — r
 Under a control panel, use the [CageFS Isolates commands](/cloudlinuxos/isolates/#command-reference). They invoke the corresponding per-domain <span class="notranslate">`lvectl`</span> commands when the [prerequisites](/cloudlinuxos/isolates/#per-domain-prerequisites) are met. Domain hooks keep the mapping in sync when the panel dispatches them; after changes outside the panel, use <span class="notranslate">`regenerate-domains`</span> to refresh it. Use <span class="notranslate">`lvectl`</span> directly for integration scripts and for inspecting or repairing state. See [CloudLinux Isolates](/cloudlinuxos/isolates/#lve-per-domain).
 :::
 
+:::tip Note
+When at least one domain LVE is registered, <span class="notranslate">`set`</span>, <span class="notranslate">`delete`</span>, <span class="notranslate">`destroy`</span> and <span class="notranslate">`apply`</span> refuse an LVE ID that belongs to a domain LVE or falls in the domain LVE ID range. Manage domain limits with the per-domain commands above instead.
+:::
+
+**lvectl on CloudLinux OS Solo**
+
+CloudLinux OS Solo runs LVE for per-domain limits only. The account LVE, its user LVP and the default limits are always applied unlimited (the whole server's CPU), whatever <span class="notranslate">`/etc/container/ve.cfg`</span> holds; each domain LVE gets its own limits. <span class="notranslate">`lvectl`</span> checks every command on the command line against this:
+
+* <span class="notranslate">`apply`</span>, <span class="notranslate">`destroy`</span>, <span class="notranslate">`destroy-many`</span>, <span class="notranslate">`destroy-and-recreate-all`</span>, <span class="notranslate">`delete`</span>, <span class="notranslate">`delete-user`</span>, <span class="notranslate">`start`</span>, <span class="notranslate">`help`</span>, <span class="notranslate">`version`</span>, <span class="notranslate">`lve-version`</span> and the per-domain commands run as usual.
+* <span class="notranslate">`set <uid>`</span> and <span class="notranslate">`set-user`</span> are refused with exit code `1` and the message <span class="notranslate">`per-user LVE limits are not supported on this edition; the account user sets per-domain limits with isolatectl`</span>. <span class="notranslate">`set default`</span> (or <span class="notranslate">`set 0`</span>) is still saved to the configuration, but has no effect on Solo.
+* All other commands (for example <span class="notranslate">`list`</span>, <span class="notranslate">`list-reseller`</span>, <span class="notranslate">`set-reseller`</span>, <span class="notranslate">`sync-map`</span>, <span class="notranslate">`package-list`</span>, <span class="notranslate">`limit`</span> and <span class="notranslate">`set-binary`</span>) are skipped with exit code `0` and a message that starts with <span class="notranslate">`Command is skipped as LVE feature is not supported in current environment`</span>.
+
 **Options**
 
 |  |  |
