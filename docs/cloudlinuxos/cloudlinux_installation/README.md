@@ -413,7 +413,7 @@ This is an exception path for an unsafe or unknown state. For an eligible server
 #### Server panics or reboots during conversion on Intel CPUs with IBT
 
 :::tip Note
-This applies to `kmod-lve` older than 2.1-84. `kmod-lve` 2.1-84 and later works with IBT enabled.
+This applies to `kmod-lve` older than 2.1-84. `kmod-lve` 2.1-84 and later works with IBT enabled, and since `tuned-profiles-cloudlinux` 0.3-11 the CloudLinux `tuned` profiles of CloudLinux OS 10 keep IBT on.
 :::
 
 When converting **AlmaLinux 10 to CloudLinux 10** on a server that Intel CPU supports **IBT** (Indirect Branch Tracking), the server may panic and reboot during the LVE setup step of `cldeploy`, leaving a half-converted system that may not boot back up.
@@ -426,8 +426,8 @@ kernel BUG at arch/x86/kernel/cet.c:102!
  ... mount_cgroup_root_fs+0x209/0x260 [kmodlve]
 ```
 
-**Cause.** The CloudLinux LVE kernel module (`kmod-lve`) requires Intel CET/IBT to be disabled.
-The CloudLinux `tuned` profile turns it off via the `ibt=off` kernel boot parameter, but that takes effect only after a reboot.
+**Cause.** The CloudLinux LVE kernel module (`kmod-lve`) older than 2.1-84 requires Intel CET/IBT to be disabled.
+The CloudLinux `tuned` profile of `tuned-profiles-cloudlinux` older than 0.3-11 turns it off via the `ibt=off` kernel boot parameter, but that takes effect only after a reboot.
 If the module is loaded while IBT is still active - before that reboot - the CPU raises a control-protection fault and the
 kernel panics.
 
@@ -437,14 +437,16 @@ kernel panics.
 2. Find the line that starts with `linux` (the kernel command line) and append ` ibt=off` to its end.
 3. Press `Ctrl+X` (or `F10`) to boot with that parameter.
 
-Once the server is back up, verify that the conversion left the CloudLinux `tuned` profile active - it sets `ibt=off` permanently, so the parameter is applied automatically on every subsequent boot:
+Once the server is back up, verify that the conversion left the CloudLinux `tuned` profile active, and update `kmod-lve` to 2.1-84 or later, the first version that works with IBT enabled:
 
 ```bash
 tuned-adm active                 # expect a "cloudlinux-*" profile
-grep -o 'ibt=off' /proc/cmdline  # after a normal reboot, expect: ibt=off
+dnf update kmod-lve
 ```
 
-If the conversion did not finish, or `ibt=off` is not applied on a normal boot, attach
+IBT stays off as long as `tuned-profiles-cloudlinux` is older than 0.3-11: its CloudLinux `tuned` profile sets `ibt=off` permanently, so after a normal reboot `grep -o 'ibt=off' /proc/cmdline` prints `ibt=off`. From 0.3-11, which requires `lve` 2.2-19 or later, the profile leaves IBT on, and LVE loads a `kmod-lve` of 2.1-84 or later with it.
+
+If the conversion did not finish, or LVE does not run after a normal boot (`lvectl list` fails), attach
 `/var/log/cldeploy.log` and contact [CloudLinux support](https://cloudlinux.zendesk.com/hc/en-us).
 
 :::tip Note
