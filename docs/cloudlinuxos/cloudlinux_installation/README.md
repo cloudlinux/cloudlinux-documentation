@@ -106,7 +106,7 @@ To detect whether CloudLinux OS is installed and functional on a system, use the
 ### Conversion Process
 
 Use the `cldeploy` script to convert a supported existing server to CloudLinux OS.
-Conversion changes packages, repositories, and control panel integration. Its duration depends on the installed software and download speed. Plan a maintenance window and a reboot.
+Conversion changes packages, repositories, and control panel integration. Its duration depends on the installed software and download speed. Plan a maintenance window. On CloudLinux OS 7 and 8, LVE starts after a reboot into the CloudLinux kernel. On CloudLinux OS 9 and 10, LVE starts during the conversion and needs no reboot: cldeploy 1.137 and later asks for a reboot only when something else still needs one; see [Next steps](#next-steps).
 
 :::warning
 Unlike [new server installation](#installing-new-servers),
@@ -243,13 +243,31 @@ Wait for the conversion to finish successfully and review its final instructions
 
 Review boot warnings even if the script exits successfully. If it reports missing kernel or initramfs files, an unexpected boot entry, or a boot configuration that needs attention, resolve that warning before rebooting. A zero exit code alone does not establish that the next boot is safe.
 
-After a successful conversion with no unresolved boot warnings, reboot your system:
+After a successful conversion with no unresolved boot warnings:
 
-```
-reboot
-```
+* On CloudLinux OS 7 and 8, LVE comes with the CloudLinux kernel. Reboot your system:
 
-After rebooting, check the kernel as described below. If a control panel is installed, sign in to it and verify the CloudLinux integration installed during conversion. Check any hosted websites and their database connections before ending the maintenance window. CloudLinux OS 9 and later use an AlmaLinux kernel; they do not require `LVE` in the kernel name.
+  ```
+  reboot
+  ```
+
+  After rebooting, check the kernel as described below.
+
+* On CloudLinux OS 9 and 10, LVE already runs when the conversion ends (cldeploy 1.137 and later), and the script says so:
+
+  ```text
+  LVE is running: kmod-lve <version> is loaded in the running kernel <kernel>, so LVE needs no reboot.
+  ```
+
+  It then prints `No reboot is needed.`, or asks you to reboot the server when convenient and names the reason: a newer kernel, boot parameters of the CloudLinux `tuned` profile that the running kernel was started without, or core packages updated during the conversion. LVE works before that reboot; check it with:
+
+  ```
+  lvectl list
+  ```
+
+  If the script asks you to reboot the server to apply the changes instead, LVE starts after that reboot.
+
+If a control panel is installed, sign in to it and verify the CloudLinux integration installed during conversion. Check any hosted websites and their database connections before ending the maintenance window. CloudLinux OS 9 and later use an AlmaLinux kernel; they do not require `LVE` in the kernel name.
 
 Features such as PHP Selector, X-Ray, and AccelerateWP have their own installation, licensing, and control panel requirements. A completed OS conversion does not mean that every optional feature has been installed or is supported by the panel. Follow the setup guide for each feature you select: [PHP Selector](/cloudlinuxos/cloudlinux_os_components/#installation-and-update-3), [X-Ray](/cloudlinuxos/shared-pro/#x-ray), or [AccelerateWP](/cloudlinuxos/shared-pro/#getting-started). Verify each selected feature separately.
 
@@ -258,7 +276,7 @@ If you intentionally used `--conversion-only`, the script skipped control panel 
 #### Checking the booted kernel
 
 :::tip Note
-The `LVE` name check below applies to CloudLinux OS 8 and earlier installations that use the CloudLinux LVE kernel. CloudLinux OS 9 and later use an AlmaLinux kernel and do not require `LVE` in its name.
+The `LVE` name check below applies to CloudLinux OS 8 and earlier installations that use the CloudLinux LVE kernel, after the reboot that ends the conversion. CloudLinux OS 9 and later use an AlmaLinux kernel and do not require `LVE` in its name.
 
 Do not use the kernel name alone to judge a Solo conversion or a container environment; the expected kernel depends on the edition and virtualization environment. Where the hosting provider controls boot selection, verify the provider's boot settings as well as the guest configuration.
 :::
@@ -394,6 +412,10 @@ This is an exception path for an unsafe or unknown state. For an eligible server
 
 #### Server panics or reboots during conversion on Intel CPUs with IBT
 
+:::tip Note
+This applies to `kmod-lve` older than 2.1-84. `kmod-lve` 2.1-84 and later works with IBT enabled.
+:::
+
 When converting **AlmaLinux 10 to CloudLinux 10** on a server that Intel CPU supports **IBT** (Indirect Branch Tracking), the server may panic and reboot during the LVE setup step of `cldeploy`, leaving a half-converted system that may not boot back up.
 
 The kernel message (visible on the console, in `/var/log/messages`, or in a kdump vmcore) looks like:
@@ -426,7 +448,7 @@ If the conversion did not finish, or `ibt=off` is not applied on a normal boot, 
 `/var/log/cldeploy.log` and contact [CloudLinux support](https://cloudlinux.zendesk.com/hc/en-us).
 
 :::tip Note
-Up-to-date versions of `cldeploy` and the CloudLinux LVE packages avoid this by not loading the LVE module until after the post-conversion reboot, when `ibt=off` is already in effect.
+Up-to-date CloudLinux LVE packages avoid this: while IBT is active, the `lve` package does not load a `kmod-lve` older than 2.1-84, and loads LVE on a later boot with `ibt=off` or after `kmod-lve` is updated. A `kmod-lve` of 2.1-84 or later is loaded right away (`lve` 2.2-19 and later).
 :::
 
 ### How to enable Secure Boot for CloudLinux 9+
@@ -499,7 +521,7 @@ Do not delete the key when Secure Boot is enabled - server will be unable to boo
 ### Technical Details: cldeploy
 
 By its design, CloudLinux OS is very close to the upstream operating system - RHEL.
-This makes the conversion process relatively straightforward, requiring just one reboot.
+This makes the conversion process relatively straightforward: CloudLinux OS 7 and 8 require just one reboot, and on CloudLinux OS 9 and 10 LVE starts without one.
 
 #### Installation Process
 
@@ -524,6 +546,7 @@ Here's what the cldeploy script does when you run it:
   * RPM install for supported control panels;
   * On Plesk, replaces psa-mod_fcgid* with mod_fcgid;
   * Perform CustomBuild tool execution for DirectAdmin.
+* On CloudLinux OS 9 and 10 (cldeploy 1.137 and later): checks that LVE runs, and says whether a reboot is still needed and why.
 
 #### Uninstallation Process
 
