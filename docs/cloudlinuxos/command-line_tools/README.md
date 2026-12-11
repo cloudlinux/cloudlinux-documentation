@@ -3633,6 +3633,7 @@ You should not set soft limit higher than hard limit. cl-quota does not control 
 
 * **User Creation**: All users (including panel users) are created with limits equal to 0
 * **Synchronization Timing**: Limits are applied within 5 minutes of user creation via automatic cron job
+  - This holds for the default schedule of the job in `/etc/cron.d/lvemanager-cron`; a schedule you set there is kept on LVE Manager package updates, see [Caching and synchronizing the limits](./#caching-and-synchronizing-the-limits)
 * **File Discrepancies**: cPanel user files may show different values than actual enforced limits
 * **Cache Mechanism**: Non-root users see cached data from `/etc/container/cl-quotas.cache`
 * **Package Inheritance**: Users inherit package limits unless individual limits are set
@@ -3739,6 +3740,19 @@ This mode is designed to set the correct limits for the new users and to restore
 Caching - is writing current limits to <span class="notranslate"> _/etc/container/cl-quotas.cache_ </span> file. If <span class="notranslate"> cl-quota </span> is not started from the <span class="notranslate"> root </span> for reading the current limits, then it returns data from this file.
 
 When installing <span class="notranslate"> LVE Manager </span> package, a special <span class="notranslate"> cron job </span> is installed, which performs synchronization and caching ( <span class="notranslate"> cl-quota -YC </span> ) every 5 minutes. Therefore, the correct limits will be set for the user within 5 minutes from the moment of its creation.
+
+The job is added to `/etc/cron.d/lvemanager-cron` and runs as `root`. Its line in that file looks like this (the first field differs from server to server):
+
+<div class="notranslate">
+
+```
+3-59/5  *  *  *  *       root /usr/bin/flock -n /var/run/cloudlinux_cl-quota.cronlock /usr/bin/cl-quota -YC
+```
+</div>
+
+Starting with lvemanager-7.11.63-1, by default the job runs every 5 minutes at a minute picked at random for the server, 1 to 4 minutes past each 5-minute mark (with `3-59/5`, at :03, :08, :13 and so on), rather than at :00, :05, :10. Before lvemanager-7.11.63-1, the job ran at `*/5`; on update, such a schedule is moved to a minute picked this way.
+
+You can change the schedule of the job in this file, and starting with lvemanager-7.11.63-1, updates of the <span class="notranslate">LVE Manager</span> package keep it. Write the schedule in the five time fields. A nickname such as `@hourly` is not kept (the job gets its default schedule back), and a minute of `*/5` is moved as described above. To run the job at :00, :05, :10, use `0-59/5`. With another schedule, the limits of a new user are set at the next run of the job. Only the schedule is kept: a job that was removed, commented out or had its command changed is written back as installed, with its default schedule, and other changes to the file are lost. The other <span class="notranslate">LVE Manager</span> jobs that run every 5 minutes get their minute the same way, each job its own: on cPanel, the other jobs in this file (`l.v.e-manager_postupcp_hook.sh --cronjob`, `detect_edition_changes.py` and, when LVE is supported, `cl-syncpkgs`); with PHP Selector, the PHP data cache job (`cache_phpdata.py`) in `/etc/cron.d/lvemanager-selector`. Updates keep the schedules of all jobs in both files the same way, including the daily Ruby Selector job (`cache_rubygems.py`), which runs at a time of day picked at random. To stop the synchronization, use the `cl_quota_limits_autosync` option described below instead of removing the job.
 
 Caching and synchronization can also be performed separately, see ["CLI Options"](./#cli-options-examples) section.
 
