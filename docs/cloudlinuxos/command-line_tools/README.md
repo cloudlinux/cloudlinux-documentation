@@ -1536,15 +1536,6 @@ When running user command as root, please use <span class="notranslate">`--user`
 ```
 </div>
 
-* Get Python script execution timeout in seconds :
-  
-    <div class="notranslate">
-
-    ```
-    cloudlinux-selector get --json --interpreter python --get-run-script-timeout
-    ```
-    </div>
-
 * Set default version, supported versions, and status of Python Selector:
 
     <div class="notranslate">
@@ -1618,14 +1609,6 @@ When running user command as root, please use <span class="notranslate">`--user`
     ```
     </div>
 
-8. Set Python script execution timeout value in seconds :
-     <div class="notranslate">
-    
-     ```
-     cloudlinux-selector set --json --interpreter=python --run-script-timeout=5
-     ```
-     </div>
-
 * Change version for an application:
     * For a specific application:
         
@@ -1636,24 +1619,7 @@ When running user command as root, please use <span class="notranslate">`--user`
         ```
         </div>
 
-    * For all applications that use specific Python version:
-        
-        <div class="notranslate">
-        
-        ```
-        cloudlinux-selector change-version-multiple --json --interpreter python --from-version <str> --new-version <str>
-        ```
-        </div>
-
-    * For multiple applications:
-        
-        <div class="notranslate">
-        
-        ```
-        cloudlinux-selector change-version-multiple --json --interpreter python --data  <pairs user:app-root as json> --new-version <str>
-        ```
-        </div>
-
+        To change the version of several Python applications, run this command for each application; `change-version-multiple` is available only for Node.js.
 
 #### *Examples*
 
@@ -1665,33 +1631,6 @@ When running user command as root, please use <span class="notranslate">`--user`
     cloudlinux-selector set --json --interpreter python --user user1 --app-root apps_dir/app1 --new-version 2.7
     ```
     </div>
-
-2. Change version for all applications that use version 2.7.15 to version 3.3.5:
-    
-    <div class="notranslate">
-    
-    ```
-    cloudlinux-selector change-version-multiple --json --interpreter python --from-version 2.7 --new-version 3.3
-    ```
-    </div>
-
-3. Change version of multiple application(s) and/or multiple users:
-    
-    <div class="notranslate">
-    
-    ```
-    cloudlinux-selector change-version-multiple --json --interpreter python --data <pairs user:app-root as json> --new-version <str>
-    ```
-    </div>
-
-**Example**
-
-<div class="notranslate">
-
-```
-cloudlinux-selector change-version-multiple --json --interpreter python --data [ {“user”: “user1”, “app_root”: “apps/app1”}, {“user”: “user2”, “app_root”: “apps/app1”} ]  --new-version 2.7
-```
-</div>
 
 Common output for all <span class="notranslate">`set`</span> commands:
 
@@ -1831,6 +1770,10 @@ To start all users CLI commands use <span class="notranslate">`cagefs_enter`</sp
     ```
     </div>
 
+:::tip Note
+The `create`, `start`, `restart`, and `destroy` commands below exit with code `0` on success and with code `1` on failure, also when root runs them with `--user` or `--domain`; on failure, `result` holds the error message. Before lvemanager-7.11.58-1, they could exit with code `0` after a failure. Other commands, such as `stop`, can report an error in `result` and still exit with code `0`.
+:::
+
 * Create user application:
 
     :::tip Note
@@ -1898,7 +1841,7 @@ To start all users CLI commands use <span class="notranslate">`cagefs_enter`</sp
     <div class="notranslate">
     
     ```
-    cloudlinux-selector set [--json] --interpreter python  [--user <str> | --domain <str>] --app-root <str> [--app-mode <str>]  [--new-app-root <str>]  [--new-domain <str>]  [--new-app-uri <str>]  [--new-version <str>]  [--startup-file <str>] [--entry-point <str>] [--env-vars <json string>] [--config-files <str>]
+    cloudlinux-selector set [--json] --interpreter python  [--user <str> | --domain <str>] --app-root <str>  [--new-app-root <str>]  [--new-domain <str>]  [--new-app-uri <str>]  [--new-version <str>]  [--startup-file <str>] [--entry-point <str>] [--env-vars <json string>] [--config-files <str>]
     ```
     </div>
 
@@ -1907,7 +1850,7 @@ To start all users CLI commands use <span class="notranslate">`cagefs_enter`</sp
     <div class="notranslate">
     
     ```
-    cloudlinux-selector set --json --interpreter python  --user user1 --app-root my_apps/app1 --app-mode production  --new-app-root new_apps/new_app1  --new-domain new.xyz.com --new-app-uri new_apps/app1  --new-version 8  --startup-file new_app.js --env-vars { “var1” : “value1”, “var2” : “value2” }  --config-files requirements.txt,reqs.txt
+    cloudlinux-selector set --json --interpreter python  --user user1 --app-root my_apps/app1  --new-app-root new_apps/new_app1  --new-domain new.xyz.com --new-app-uri new_apps/app1  --new-version 3.8  --startup-file run.py --env-vars '{"var1": "value1", "var2": "value2"}'  --config-files requirements.txt,reqs.txt
     ```
     </div>
 
@@ -1976,15 +1919,6 @@ To start all users CLI commands use <span class="notranslate">`cagefs_enter`</sp
        	“data”: “script output as Base64 encoded string”
     }
     ```
-    </div>
-
-* Get Python script execution timeout in seconds :
-    
-    <div class="notranslate">
-    
-    ```
-    cloudlinux-selector get --json --interpreter=python --get-run-script-timeout
-    ``` 
     </div>
 
 ## Ruby Selector
@@ -2115,15 +2049,6 @@ cloudlinux-selector [get] [--json] --interpreter nodejs
 ```
 </div>
 
-Get Nodejs script execution timeout in seconds :
-    
-<div class="notranslate">
-
-```
-cloudlinux-selector get --json --interpreter=nodejs --get-run-script-timeout
-``` 
-</div>
-
 Set default version, supported versions, and status of <span class="notranslate"> Node.js Selector </span> :
 <div class="notranslate">
 
@@ -2202,22 +2127,16 @@ cloudlinux-selector disable-version --json --interpreter nodejs --version 8
 ```
 </div>
 
-Set Nodejs script execution timeout value in seconds :
-  
-<div class="notranslate">
-
-```
-cloudlinux-selector set --json --interpreter nodejs --run-script-timeout=5
-```
-</div>
-
 Change version for application(s):
 <div class="notranslate">
 
 ```
-cloudlinux-selector set [--json] --interpreter nodejs ((--user <str> |  --domain <str>) --app-root <str> | --from-version <str>) --new-version <str>
+cloudlinux-selector set [--json] --interpreter nodejs (--user <str> | --domain <str>) --app-root <str> --new-version <str>
+cloudlinux-selector change-version-multiple --json --interpreter nodejs --from-version <str> --new-version <str>
 ```
 </div>
+
+The first command changes the version of one application. The second one changes the version of all applications that use the Node.js version given in `--from-version`: it returns `success` at once and changes the applications one by one in a background process. While the applications are being changed, the output of `cloudlinux-selector get --json --interpreter nodejs` includes `remaining_apps_count` and `total_apps_count`.
 
 **Examples** :  
 This command changes version for the specific application:
@@ -2467,7 +2386,7 @@ This command sets a production mode, new domain <span class="notranslate"> new.x
 <div class="notranslate">
 
 ```
-cloudlinux-selector set --json --interpreter nodejs  --user user1 --app-root my_apps/app1 --mode production  --new-app-root new_apps/new_app1  --new-domain new.xyz.com --new-app-uri new_apps/app1  --new-version 8  --startup-file new_app.js --env-vars '{ "var1" : "value1", "var2" : "value2" }'
+cloudlinux-selector set --json --interpreter nodejs  --user user1 --app-root my_apps/app1 --app-mode production  --new-app-root new_apps/new_app1  --new-domain new.xyz.com --new-app-uri new_apps/app1  --new-version 8  --startup-file new_app.js --env-vars '{ "var1" : "value1", "var2" : "value2" }'
 ```
 </div>
 
@@ -2476,7 +2395,7 @@ cloudlinux-selector set --json --interpreter nodejs  --user user1 --app-root my_
 <div class="notranslate">
 
 ```
-cloudlinux-selector set --json --interpreter nodejs  --domain xyz.com --app-root my_apps/app1 --mode production  --new-app-root new_apps/new_app1  --new-domain new.xyz.com --new-app-uri new_apps/app1  --new-version 8  --startup-file new_app.js --env-vars '{ "var1" : "value1", "var2" : "value2" }'
+cloudlinux-selector set --json --interpreter nodejs  --domain xyz.com --app-root my_apps/app1 --app-mode production  --new-app-root new_apps/new_app1  --new-domain new.xyz.com --new-app-uri new_apps/app1  --new-version 8  --startup-file new_app.js --env-vars '{ "var1" : "value1", "var2" : "value2" }'
 ```
 </div>
 
@@ -2533,15 +2452,6 @@ cloudlinux-selector run-script --json --interpreter nodejs --user user1 --app-ro
 		  "data": "script output as Base64 encoded string"
 }
 ```
-</div>
-
-Get Nodejs script execution timeout in seconds :
-    
-<div class="notranslate">
-
-```
-cloudlinux-selector get --json --interpreter=nodejs --get-run-script-timeout
-``` 
 </div>
 
 Activate virtual environment of NodeJS:
@@ -3001,13 +2911,25 @@ These manage [CloudLinux Isolates](/cloudlinuxos/isolates/#lve-per-domain) — r
 | <span class="notranslate"> `list-domains <uid>` </span> |list the domain LVEs inside the user LVP of the account with the given numeric <span class="notranslate">UID</span>. Reports <span class="notranslate">`UID ... does not exist`</span> for an unknown account and <span class="notranslate">`No domain limits configured for UID ...`</span> for a known one that has none|
 | <span class="notranslate"> `allow-domain-limits <user>` </span> |create the user LVP and allow per-domain limits for the named user (idempotent)|
 | <span class="notranslate"> `deny-domain-limits <user>` </span> |remove the user LVP and disallow per-domain limits for the named user|
-| <span class="notranslate"> `enable-domain-limits <domain>` </span> |register a domain LVE under its owner's LVP. The owner and document root are resolved from the control panel, so only the domain name is given|
+| <span class="notranslate"> `enable-domain-limits <domain>[,<domain>...]` </span> |register a domain LVE under its owner's LVP. The owner and document root are resolved from the control panel, so only the domain name is given. Several domains can be given as a comma-separated list (empty entries are ignored); each owning account's limits are then applied once, after all of that account's domains are registered. A domain or account that fails does not stop the others from being processed; the command then exits with code `1` and prints every error, separated by <span class="notranslate">`; `</span>. With <span class="notranslate">`--json`</span>, the errors are returned in one JSON error object. Comma-separated lists are supported in <span class="notranslate">**lve-utils 6.6.61**</span> and later|
 | <span class="notranslate"> `disable-domain-limits <domain>` </span> |unregister the domain LVE and remove its registry entry|
 | <span class="notranslate"> `regenerate-domains --username <user> [--domain <name>] [--old-domain <name>] [--old-docroot <path>]` </span> |update the domain configuration and id mapping after a domain rename, a document root change, or a user rename. <span class="notranslate">`--username`</span> is required|
 
 :::tip Note
 Under a control panel, use the [CageFS Isolates commands](/cloudlinuxos/isolates/#command-reference). They invoke the corresponding per-domain <span class="notranslate">`lvectl`</span> commands when the [prerequisites](/cloudlinuxos/isolates/#per-domain-prerequisites) are met. Domain hooks keep the mapping in sync when the panel dispatches them; after changes outside the panel, use <span class="notranslate">`regenerate-domains`</span> to refresh it. Use <span class="notranslate">`lvectl`</span> directly for integration scripts and for inspecting or repairing state. See [CloudLinux Isolates](/cloudlinuxos/isolates/#lve-per-domain).
 :::
+
+:::tip Note
+When at least one domain LVE is registered, <span class="notranslate">`set`</span>, <span class="notranslate">`delete`</span>, <span class="notranslate">`destroy`</span> and <span class="notranslate">`apply`</span> refuse an LVE ID that belongs to a domain LVE or falls in the domain LVE ID range. Manage domain limits with the per-domain commands above instead.
+:::
+
+**lvectl on CloudLinux OS Solo**
+
+CloudLinux OS Solo runs LVE for per-domain limits only. The account LVE, its user LVP and the default limits are always applied unlimited (the whole server's CPU), whatever <span class="notranslate">`/etc/container/ve.cfg`</span> holds; each domain LVE gets its own limits. <span class="notranslate">`lvectl`</span> checks every command on the command line against this:
+
+* <span class="notranslate">`apply`</span>, <span class="notranslate">`destroy`</span>, <span class="notranslate">`destroy-many`</span>, <span class="notranslate">`destroy-and-recreate-all`</span>, <span class="notranslate">`delete`</span>, <span class="notranslate">`delete-user`</span>, <span class="notranslate">`start`</span>, <span class="notranslate">`help`</span>, <span class="notranslate">`version`</span>, <span class="notranslate">`lve-version`</span> and the per-domain commands run as usual.
+* <span class="notranslate">`set <uid>`</span> and <span class="notranslate">`set-user`</span> are refused with exit code `1` and the message <span class="notranslate">`per-user LVE limits are not supported on this edition; the account user sets per-domain limits with isolatectl`</span>. <span class="notranslate">`set default`</span> (or <span class="notranslate">`set 0`</span>) is still saved to the configuration, but has no effect on Solo.
+* All other commands (for example <span class="notranslate">`list`</span>, <span class="notranslate">`list-reseller`</span>, <span class="notranslate">`set-reseller`</span>, <span class="notranslate">`sync-map`</span>, <span class="notranslate">`package-list`</span>, <span class="notranslate">`limit`</span> and <span class="notranslate">`set-binary`</span>) are skipped with exit code `0` and a message that starts with <span class="notranslate">`Command is skipped as LVE feature is not supported in current environment`</span>.
 
 **Options**
 
@@ -3308,14 +3230,18 @@ Fails if CageFS is not enabled for suphp binary.
 
 #### check-usepam
 
-Checks usepam setting in <span class="notranslate">`/usr/sbin/sshd -T`</span> output.
+Checks usepam setting in <span class="notranslate">`/usr/sbin/sshd -T -C user=root,host=localhost,addr=127.0.0.1,laddr=127.0.0.1,lport=22`</span> output.
 
-Checking if <span class="notranslate">`/usr/sbin/sshd -T`</span> output contains <span class="notranslate">`usepam yes`</span> line, which is required for pam_lve correct work with sshd.
+Checking if <span class="notranslate">`/usr/sbin/sshd -T -C user=root,host=localhost,addr=127.0.0.1,laddr=127.0.0.1,lport=22`</span> output contains <span class="notranslate">`usepam yes`</span> line, which is required for pam_lve correct work with sshd.
  
-Fails if <span class="notranslate">`/usr/sbin/sshd -T`</span> output contains <span class="notranslate">`usepam no`</span>. You could specify `UsePAM yes` in `/etc/ssh/sshd_config`.
+Fails if <span class="notranslate">`/usr/sbin/sshd -T -C user=root,host=localhost,addr=127.0.0.1,laddr=127.0.0.1,lport=22`</span> output contains <span class="notranslate">`usepam no`</span>. You could specify `UsePAM yes` in `/etc/ssh/sshd_config`. sshd does not allow `UsePAM` inside a `Match` block, so set it outside any `Match` block.
+
+The check is skipped if sshd cannot be run or its output contains no `usepam` value.
 
 ::: tip Note
 Cldiag checks `/usr/sbin/sshd -T` output in <span class="notranslate">**lve-utils >= 6.4.8**</span>. Lower versions check whether `/etc/ssh/sshd_config` file contains `UsePAM yes` line.
+
+Starting from <span class="notranslate">**lve-utils 6.6.61**</span>, cldiag passes connection details to sshd (the `-C` option). Because of this, the check also works when `/etc/ssh/sshd_config` has `Match` blocks on connection details, such as `Match LocalPort`. With such blocks, plain `sshd -T` (OpenSSH 8.0 and later) prints no configuration. sshd error messages no longer appear in cldiag output or cron mail.
 :::
 
 #### check-symlinkowngid
@@ -3707,6 +3633,7 @@ You should not set soft limit higher than hard limit. cl-quota does not control 
 
 * **User Creation**: All users (including panel users) are created with limits equal to 0
 * **Synchronization Timing**: Limits are applied within 5 minutes of user creation via automatic cron job
+  - This holds for the default schedule of the job in `/etc/cron.d/lvemanager-cron`; a schedule you set there is kept on LVE Manager package updates, see [Caching and synchronizing the limits](./#caching-and-synchronizing-the-limits)
 * **File Discrepancies**: cPanel user files may show different values than actual enforced limits
 * **Cache Mechanism**: Non-root users see cached data from `/etc/container/cl-quotas.cache`
 * **Package Inheritance**: Users inherit package limits unless individual limits are set
@@ -3813,6 +3740,19 @@ This mode is designed to set the correct limits for the new users and to restore
 Caching - is writing current limits to <span class="notranslate"> _/etc/container/cl-quotas.cache_ </span> file. If <span class="notranslate"> cl-quota </span> is not started from the <span class="notranslate"> root </span> for reading the current limits, then it returns data from this file.
 
 When installing <span class="notranslate"> LVE Manager </span> package, a special <span class="notranslate"> cron job </span> is installed, which performs synchronization and caching ( <span class="notranslate"> cl-quota -YC </span> ) every 5 minutes. Therefore, the correct limits will be set for the user within 5 minutes from the moment of its creation.
+
+The job is added to `/etc/cron.d/lvemanager-cron` and runs as `root`. Its line in that file looks like this (the first field differs from server to server):
+
+<div class="notranslate">
+
+```
+3-59/5  *  *  *  *       root /usr/bin/flock -n /var/run/cloudlinux_cl-quota.cronlock /usr/bin/cl-quota -YC
+```
+</div>
+
+Starting with lvemanager-7.11.63-1, by default the job runs every 5 minutes at a minute picked at random for the server, 1 to 4 minutes past each 5-minute mark (with `3-59/5`, at :03, :08, :13 and so on), rather than at :00, :05, :10. Before lvemanager-7.11.63-1, the job ran at `*/5`; on update, such a schedule is moved to a minute picked this way.
+
+You can change the schedule of the job in this file, and starting with lvemanager-7.11.63-1, updates of the <span class="notranslate">LVE Manager</span> package keep it. Write the schedule in the five time fields. A nickname such as `@hourly` is not kept (the job gets its default schedule back), and a minute of `*/5` is moved as described above. To run the job at :00, :05, :10, use `0-59/5`. With another schedule, the limits of a new user are set at the next run of the job. Only the schedule is kept: a job that was removed, commented out or had its command changed is written back as installed, with its default schedule, and other changes to the file are lost. The other <span class="notranslate">LVE Manager</span> jobs that run every 5 minutes get their minute the same way, each job its own: on cPanel, the other jobs in this file (`l.v.e-manager_postupcp_hook.sh --cronjob`, `detect_edition_changes.py` and, when LVE is supported, `cl-syncpkgs`); with PHP Selector, the PHP data cache job (`cache_phpdata.py`) in `/etc/cron.d/lvemanager-selector`. Updates keep the schedules of all jobs in both files the same way, including the daily Ruby Selector job (`cache_rubygems.py`), which runs at a time of day picked at random. To stop the synchronization, use the `cl_quota_limits_autosync` option described below instead of removing the job.
 
 Caching and synchronization can also be performed separately, see ["CLI Options"](./#cli-options-examples) section.
 
