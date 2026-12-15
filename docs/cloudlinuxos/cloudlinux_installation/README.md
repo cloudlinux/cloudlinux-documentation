@@ -106,7 +106,7 @@ To detect whether CloudLinux OS is installed and functional on a system, use the
 ### Conversion Process
 
 Use the `cldeploy` script to convert a supported existing server to CloudLinux OS.
-Conversion changes packages, repositories, and control panel integration. Its duration depends on the installed software and download speed. Plan a maintenance window. On CloudLinux OS 7 and 8, LVE starts after a reboot into the CloudLinux kernel. On CloudLinux OS 9 and 10, LVE starts during the conversion and needs no reboot: cldeploy 1.137 and later asks for a reboot only when something else still needs one; see [Next steps](#next-steps).
+Conversion changes packages, repositories, and control panel integration. Its duration depends on the installed software and download speed. Plan a maintenance window. On CloudLinux OS 7 and 8, LVE starts after a reboot into the CloudLinux kernel. On CloudLinux OS 9 and 10, LVE starts during the conversion and needs no reboot: cldeploy 1.136 and later asks for a reboot only when something else still needs one; see [Next steps](#next-steps). On CloudLinux OS 10 with an Intel CPU that supports IBT, this needs `lve` 2.2-19 and `kmod-lve` 2.1-84 or later; with older versions, the script asks for a reboot.
 
 :::warning
 Unlike [new server installation](#installing-new-servers),
@@ -253,7 +253,7 @@ After a successful conversion with no unresolved boot warnings:
 
   After rebooting, check the kernel as described below.
 
-* On CloudLinux OS 9 and 10, LVE already runs when the conversion ends (cldeploy 1.137 and later), and the script says so:
+* On CloudLinux OS 9 and 10, LVE already runs when the conversion ends (cldeploy 1.136 and later), and the script says so:
 
   ```text
   LVE is running: kmod-lve <version> is loaded in the running kernel <kernel>, so LVE needs no reboot.
@@ -450,7 +450,7 @@ If the conversion did not finish, or LVE does not run after a normal boot (`lvec
 `/var/log/cldeploy.log` and contact [CloudLinux support](https://cloudlinux.zendesk.com/hc/en-us).
 
 :::tip Note
-Up-to-date CloudLinux LVE packages avoid this: while IBT is active, the `lve` package does not load a `kmod-lve` older than 2.1-84, and loads LVE on a later boot with `ibt=off` or after `kmod-lve` is updated. A `kmod-lve` of 2.1-84 or later is loaded right away (`lve` 2.2-19 and later).
+Up-to-date CloudLinux LVE packages avoid this: while IBT is active, the `lve` package does not load a `kmod-lve` older than 2.1-84, and loads LVE on a later boot, with `ibt=off` or after `kmod-lve` is updated to 2.1-84 or later. A `kmod-lve` of 2.1-84 or later is loaded right away (`lve` 2.2-19 and later).
 :::
 
 ### How to enable Secure Boot for CloudLinux 9+
@@ -548,7 +548,7 @@ Here's what the cldeploy script does when you run it:
   * RPM install for supported control panels;
   * On Plesk, replaces psa-mod_fcgid* with mod_fcgid;
   * Perform CustomBuild tool execution for DirectAdmin.
-* On CloudLinux OS 9 and 10 (cldeploy 1.137 and later): checks that LVE runs, and says whether a reboot is still needed and why.
+* On CloudLinux OS 9 and 10 (cldeploy 1.136 and later): checks that LVE runs, and says whether a reboot is still needed and why.
 
 #### Uninstallation Process
 
