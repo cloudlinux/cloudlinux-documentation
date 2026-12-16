@@ -229,6 +229,10 @@ fs.protected_hardlinks_create = 1
 ```
 </div>
 
+::: tip Note
+On CloudLinux OS 7 hybrid, CloudLinux OS 8 and Ubuntu 22.04, the kernel lets only one of the LVE kernel module and another kernel tracer of the same kind, such as a BPF fentry or fexit program of a security agent, attach to the kernel function <span class="notranslate">`vfs_link`</span>. Since kmod-lve 2.1-89, when another tracer holds <span class="notranslate">`vfs_link`</span> as the module loads, the module loads without the hardlink protection instead of failing to load. The kernel log then says <span class="notranslate">`vfs_link is taken by another kernel tracer`</span>, <span class="notranslate">`fs.protected_hardlinks_create`</span> reads 0, and setting it to 1 fails with <span class="notranslate">`Device or resource busy`</span> while that tracer holds the function. Once the tracer no longer holds it, setting it to 1 turns the protection on.
+:::
+
 ::: danger
 We do not recommend to use protected_symlinks option for cPanel users as it might break some of the cPanel functionality.
 Please read the known issues section before enabling this feature.
