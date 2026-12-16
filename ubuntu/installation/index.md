@@ -30,7 +30,13 @@ If you have an IP-based license, pass the `--byip` option instead:
 python3 ubuntu2cloudlinux.py --byip
 ```
 
-The script will install the CloudLinux Subsystem on your Ubuntu machine. After the installation is complete, reboot your system.
+The script will install the CloudLinux Subsystem on your Ubuntu machine. LVE runs when the installation is complete, with no reboot (`ubuntu2cloudlinux.py` 1.0.15 and later), and the script says so:
+
+```text
+LVE is running: kmodlve <version> is loaded in the running kernel <kernel>, so LVE needs no reboot.
+```
+
+It then prints `No reboot is needed.`, or asks you to reboot the system when convenient and names the reason: a newer kernel, boot parameters of the CloudLinux `tuned` profile that the running kernel was started without, or updated packages that need a reboot. If the script asks you to reboot the system to enable installed kernel modules instead, LVE starts after that reboot.
 
 ## Ubuntu2Cloudlinux explained
 
@@ -45,4 +51,4 @@ Here is a list of actions that the `ubuntu2cloudlinux` script performs:
 * Installs a minimum set of CloudLinux OS components: lve, kernel module kmodlve-dkms, lve-utils, lve-stats, alt-python.
 * Installs CloudLinux Manager (currently works with cPanel on Ubuntu).
 * Installs the mod_hostinglimits Apache module.
-* Asks you to manually reboot the system to load the new kernel module.
+* Checks that LVE runs, and says whether a reboot is still needed and why. Versions before 1.0.15 ask you to reboot the system to load the new kernel module.
