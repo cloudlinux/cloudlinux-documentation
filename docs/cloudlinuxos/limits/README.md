@@ -29,7 +29,7 @@ CloudLinux OS has support for the following limits:
 |[PMEM](/cloudlinuxos/limits/#physical-memory-limit) | KB | 1024MB | Physical memory limit (RSS field in ps/RES in top). Also includes shared memory and disk cache | all|
 |[VMEM](/cloudlinuxos/limits/#virtual-memory-limit) | KB | 0 | Virtual memory limit (VSZ field in ps/VIRT in top) | all|
 |[IO](/cloudlinuxos/limits/#io) | KB/sec | 1024KB/sec | IO throughput - combines both read & write operations | CL8, CL7, CL6 lve1.1.9+ kernel|
-|[IOPS](/cloudlinuxos/limits/#iops) [lve1.3+] | Operations per second | 1024 | Restricts total number of read operations per second. Write operations are limited by [IO](/cloudlinuxos/limits/#io) only. | all|
+|[IOPS](/cloudlinuxos/limits/#iops) [lve1.3+] | Operations per second | 1024 | Restricts total number of read operations per second (read and write operations on CloudLinux OS 7) | all|
 |[NPROC](/cloudlinuxos/limits/#number-of-processes) | number | 100 | Max number of processes within LVE | all|
 |[EP](/cloudlinuxos/limits/#entry-processes) | number | 20 | Limit on entry processes. Usually represents max number of concurrent connections to apache dynamic scripts as well as SSH and cron jobs running simultaneously. | all|
 
@@ -348,7 +348,12 @@ The IO limits will only affect <span class="notranslate"> DISK IO</span>, and wi
 
 ## IOPS
 
-<span class="notranslate">IOPS</span> limits restrict the total number of read operations per second: each read request that goes to the disk counts as one operation. Write operations are not counted; the [IO](/cloudlinuxos/limits/#io) limit restricts them. When the limit is reached the read/write operations stop until current second expires.
+<span class="notranslate">IOPS</span> limits restrict the total number of disk operations per second:
+
+* On CloudLinux OS 7 Hybrid, CloudLinux OS 8 and later, and the CloudLinux subsystem on Ubuntu, only read operations are counted: each read request that goes to the disk counts as one operation. Write operations are not counted; the [IO](/cloudlinuxos/limits/#io) limit restricts them.
+* On CloudLinux OS 7, read and write operations are counted.
+
+When the limit is reached, the processes are throttled (put to sleep), as with the [IO](/cloudlinuxos/limits/#io) limit: they don't stop working, they just work slower.
 
 ## Entry processes
 
