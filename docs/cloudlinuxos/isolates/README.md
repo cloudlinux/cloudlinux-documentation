@@ -1070,6 +1070,14 @@ Where both layers are available, you do not enable them separately. The [CageFS 
 
 Per-domain LVE limits are supported on CloudLinux OS 8, 9, and 10. CloudLinux OS 7 predates the required kernel interface; on it, commands that need per-domain support fail with exit code `38` and the message <span class="notranslate">`Domain limits are not supported by this kernel`</span>.
 
+Starting with lve-utils 6.6.63-1, per-domain LVE limits are also available on CloudLinux OS Solo. This lve-utils version requires lve and liblve 2.2-18 or later and alt-python27-cllib 3.4.51-1 or later, which the package manager installs with it. On Solo, LVE works only at the domain level. See [Setting per-domain limits](#setting-per-domain-limits) for how this changes account limits.
+
+* Switching a server to Solo leaves LVE running: the <span class="notranslate">`lve`</span>, <span class="notranslate">`lvestats`</span> and <span class="notranslate">`lvectl`</span> services stay enabled and the LVE kernel module stays loaded, so no reboot is needed.
+* On a server that was already running Solo with LVE turned off, updating lve-utils turns LVE on: it unmasks, enables and starts the <span class="notranslate">`lve`</span>, <span class="notranslate">`lvestats`</span> and <span class="notranslate">`lvectl`</span> services. If an older <span class="notranslate">`cloudlinux-solo-meta`</span> package still blocks the LVE kernel module from loading, LVE turns on when <span class="notranslate">`cloudlinux-solo-meta`</span> is updated to 1.3.0 or later, which removes that block.
+* On CloudLinux OS 10, if the kernel runs with Intel IBT enabled, the update enables these services but does not start them, and prints a warning. LVE, and with it per-domain limits, turns on at the next boot with <span class="notranslate">`ibt=off`</span>, which the CloudLinux tuned profile sets.
+
+Until LVE is running on a Solo server, CloudLinux Isolates provides filesystem isolation only, without per-domain resource limits.
+
 In addition to the [CloudLinux Isolates prerequisites](#prerequisites), per-domain LVE limits require:
 
 | Package | Minimum Version |
@@ -1127,6 +1135,8 @@ processes *and* every isolated website. The account's own processes are a
 separate container at the same level as the websites, and are never reported on
 their own.
 
+On CloudLinux OS Solo there are no reseller LVPs: every account's LVP sits directly under the root.
+
 Because the websites are siblings of the account's own container rather than nested inside it, work done by an isolated website is charged to that website and to the account total, but never to the account's own processes — and the reverse holds too, so an account's cron jobs are never absorbed by one of its websites.
 
 **Limits nest, even though usage does not.** A domain is bounded by its account's limits, which are in turn bounded by the reseller's; raising a domain's limit above its account's does not grant it more than the account has. A domain with no explicit limits of its own is simply bounded by its account's — registering a domain does not, by itself, restrict it.
@@ -1141,7 +1151,7 @@ The underlying <span class="notranslate">`lvectl`</span> commands are available 
 |-|-|
 |<span class="notranslate">`lvectl allow-domain-limits <user>`</span> | Create the account's LVP and allow per-domain limits for it. Idempotent.|
 |<span class="notranslate">`lvectl deny-domain-limits <user>`</span> | Remove the account's LVP and disallow per-domain limits.|
-|<span class="notranslate">`lvectl enable-domain-limits <domain>`</span> | Register a domain LVE. The owner and document root are resolved from the control panel.|
+|<span class="notranslate">`lvectl enable-domain-limits <domain>[,<domain>...]`</span> | Register a domain LVE for each domain. The owner and document root are resolved from the control panel. Starting with lve-utils 6.6.61-1, you can pass a comma-separated list of domains to register several in one call. Each account's limits are then applied once, after the last of its domains. Spaces around list entries are ignored. If a domain or account fails, the command still processes the others, then exits with status 1 and reports all errors together in one message.|
 |<span class="notranslate">`lvectl disable-domain-limits <domain>`</span> | Unregister the domain LVE and remove its registry entry.|
 |<span class="notranslate">`lvectl list-domains <uid>`</span> | List the members of the account's LVP. The output can also include the account's own LVE, whose id is the UID. A <span class="notranslate">`limit`</span> or <span class="notranslate">`default`</span> row is not a domain.|
 |<span class="notranslate">`lvectl regenerate-domains --username <user> ...`</span> | Refresh the domain configuration and id mapping after a rename or document root change.|
@@ -1157,6 +1167,15 @@ After changing a domain name or document root outside a supported control panel,
 ### Setting per-domain limits
 
 Per-domain limits are set by the account owner with [`isolatectl limits`](#per-domain-resource-limits), not by the administrator: there is no <span class="notranslate">`lvectl`</span> command that sets an individual domain's limits. Administrators control the account-level limits, which bound every domain underneath them.
+
+:::tip CloudLinux OS Solo
+On Solo, the account's LVE and LVP are always unlimited: they get the whole server's CPU and no memory, I/O, process or entry-process limits, whatever <span class="notranslate">`/etc/container/ve.cfg`</span> holds. Only the limits that the account owner sets on each domain with <span class="notranslate">`isolatectl limits`</span> apply.
+
+* <span class="notranslate">`lvectl set <uid>`</span> and <span class="notranslate">`lvectl set-user`</span> fail with exit code 1 and the message <span class="notranslate">`per-user LVE limits are not supported on this edition; the account user sets per-domain limits with isolatectl`</span>.
+* <span class="notranslate">`lvectl set default`</span> still saves the default limits, but the default limits stay unlimited in the kernel.
+* Per-user, reseller and package commands, such as <span class="notranslate">`lvectl list`</span>, <span class="notranslate">`list-reseller`</span>, <span class="notranslate">`set-reseller`</span>, <span class="notranslate">`sync-map`</span> and <span class="notranslate">`package-list`</span>, exit with status 0 and print <span class="notranslate">`Command is skipped as LVE feature is not supported in current environment`</span>.
+* The per-domain commands listed in [Enabling per-domain limits](#enabling-per-domain-limits) still run. So do <span class="notranslate">`apply`</span>, <span class="notranslate">`destroy`</span>, <span class="notranslate">`delete`</span> and <span class="notranslate">`delete-user`</span>.
+:::
 
 Where the state lives:
 
