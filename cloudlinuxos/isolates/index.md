@@ -870,9 +870,7 @@ A Node.js Selector application of an isolated website can run inside that websit
 
 Python and Ruby Selector applications are not affected. They keep running in the account's view.
 
-:::warning Important
-For now this works with **Apache** only. Under [standalone LiteSpeed](#litespeed-requirements), Node.js applications of isolated websites keep running in the account's view.
-:::
+This works under Apache and under [standalone LiteSpeed](#litespeed-requirements).
 
 #### Minimum Package Versions
 
@@ -880,9 +878,11 @@ For now this works with **Apache** only. Under [standalone LiteSpeed](#litespeed
 | --- | --- |
 | <span class="notranslate">cagefs</span> | 7.6.58-1 |
 | <span class="notranslate">lvemanager</span> | 7.11.60-1 |
-| <span class="notranslate">ea-apache24-mod-passenger</span> (cPanel) | 6.2.2-2.cloudlinux.2 |
-| <span class="notranslate">ea-ruby27-rubygem-passenger</span> (cPanel) | 6.2.2-2.cloudlinux.2 |
-| <span class="notranslate">alt-mod-passenger</span> (other control panels) | 6.2.2-2 |
+| <span class="notranslate">ea-apache24-mod-passenger</span> (Apache, cPanel) | 6.2.2-2.cloudlinux.2 |
+| <span class="notranslate">ea-ruby27-rubygem-passenger</span> (Apache, cPanel) | 6.2.2-2.cloudlinux.2 |
+| <span class="notranslate">alt-mod-passenger</span> (Apache, other control panels) | 6.2.2-2 |
+| <span class="notranslate">lve (liblve)</span> (LiteSpeed) | 2.2-22 |
+| LiteSpeed Web Server | 6.3.8 build 5 |
 
 #### Default Behavior
 
