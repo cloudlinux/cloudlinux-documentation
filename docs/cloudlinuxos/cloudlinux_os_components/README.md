@@ -3245,7 +3245,7 @@ when the size of the `/dev/shm` is specified in percentage of user’s physical 
 
 #### Preventing process from entering CageFS on error
 
-Starting from CageFS v.7.2.0-1, you can prevent a process from work if it can't enter to CageFS. The option is disabled by default.
+Starting from CageFS v.7.2.0-1, you can prevent a process from running if it can't enter CageFS. The option is enabled if the file `/etc/cagefs/fail.on.error` exists.
 
 To enable it, run the following commands:
 
