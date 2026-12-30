@@ -30194,10 +30194,13 @@ This will:
 
 Use this path to return from the LTS kernel to the generic kernel.
 
-1. Install the original kernel core
+1. Install the original kernel core and its LVE module
 ```
-dnf install --allowerasing kernel
+dnf install --allowerasing kernel kmod-lve
 ```
+:::warning Note
+Do not leave out `kmod-lve`. Without it, the server can boot into the original kernel with no LVE module, and LVE limits will not work until step 3 is done.
+:::
 
 2. After that, you should reboot:
 ```
