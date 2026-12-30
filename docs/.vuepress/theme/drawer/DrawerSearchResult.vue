@@ -106,10 +106,16 @@ const getBreadcrumbsForArticle = (title) => {
 };
 
 // Function to highlight matching words
-const highlightMatchingWords = (text, query) => {
-  if (!query.trim()) return text; // If the query is empty, return the text as is
+const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  const regex = new RegExp(`(${query.split(/\s+/).join("|")})`, "gi");
+const highlightMatchingWords = (text, query) => {
+  if (!text || !query || !query.trim()) return text; // If the query is empty, return the text as is
+
+  const words = query
+    .trim()
+    .split(/\s+/)
+    .map(escapeRegExp);
+  const regex = new RegExp(`(${words.join("|")})`, "gi");
   return text.replace(regex, "<mark>$1</mark>");
 };
 </script>
